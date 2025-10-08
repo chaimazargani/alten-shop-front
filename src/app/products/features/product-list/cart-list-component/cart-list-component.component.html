@@ -1,0 +1,20 @@
+<h2>🛒 Votre panier</h2>
+
+<div *ngIf="cart().length === 0">
+  Votre panier est vide.
+</div>
+
+<div *ngFor="let item of cart()">
+  <div class="card p-3 my-2">
+    <h4>{{ item.product.name }}</h4>
+    <p>Prix : {{ item.product.price }} €</p>
+    <p>Quantité : {{ item.quantity }}</p>
+
+    <button
+      pButton
+      label="Supprimer"
+      severity="danger"
+      (click)="remove(item.id)">
+    </button>
+  </div>
+</div>
